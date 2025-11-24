@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- View account.move.xls form -->
+    <record id="view_account_move_xls_form" model="ir.ui.view">
+        <field name="name">view.account.move.xls.form</field>
+        <field name="model">account.move.xls</field>
+        <field name="arch" type="xml">
+            <form string="Account Move Xls">
+                <group>
+                    <group>
+                        <field name="company_id" />
+                        <field name="estado_pago" />
+                    </group>
+                    
+                    <group>
+                        <field name="html_color_cabecera" widget="color"/>
+                        <field name="html_color_letra" widget="color"/>
+                    </group>
+                </group>
+
+                <group string="Descargar Reporte" invisible="nombre_archivo == False">
+                    <field name="nombre_archivo" invisible="1" />
+                    <field name="archivo" filename="nombre_archivo" readonly="1" nolabel="1" colspan="4" />
+                </group>
+
+
+                <footer>
+                    <button name="generar_reporte" type="object" string="Generar Reporte" class="oe_highlight"/>
+                    <button special="cancel" string="Cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action account.move.xls -->
+    <record id="action_account_move_xls" model="ir.actions.act_window">
+        <field name="name">Account Move Xls</field>
+        <field name="res_model">account.move.xls</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_inventory_report"
+		name="Reporte de facturas en XLS"
+		parent="account.menu_finance_reports"
+        action="action_account_move_xls"/>
+
+</odoo>
